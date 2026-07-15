@@ -9,18 +9,18 @@ function FilterButtons({ filter, setFilter }: Props) {
   const filters: Filter[] = ["all", "active", "completed"];
 
   return (
-    <div className="my-6 flex justify-center gap-3">
+    <div className="my-6 flex flex-wrap justify-center gap-3">
       {filters.map((item) => (
         <button
           key={item}
           onClick={() => setFilter(item)}
-          className={`rounded-lg px-4 py-2 font-medium transition ${
+          className={`min-w-[110px] rounded-xl px-5 py-2.5 text-sm font-semibold capitalize transition-all duration-300 ${
             filter === item
-              ? "bg-blue-600 text-white"
-              : "bg-gray-200 hover:bg-gray-300"
+              ? "bg-blue-600 text-white shadow-lg shadow-blue-300/40"
+              : "bg-gray-100 text-gray-700 hover:bg-gray-200"
           }`}
         >
-          {item.charAt(0).toUpperCase() + item.slice(1)}
+          {item}
         </button>
       ))}
     </div>

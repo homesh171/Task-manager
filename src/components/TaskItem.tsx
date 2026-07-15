@@ -28,41 +28,47 @@ function TaskItem({ task, onToggle, onDelete }: TaskItemProps) {
     <div
       ref={setNodeRef}
       style={style}
-      className="mb-3 flex items-center justify-between rounded-lg border bg-white p-4 shadow-sm"
+      className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
     >
-      <div className="flex items-center gap-3">
-        {/* Drag Handle */}
-        <span
-          {...attributes}
-          {...listeners}
-          className="cursor-grab text-gray-400"
-        >
-          ☰
-        </span>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        {/* Left Side */}
+        <div className="flex min-w-0 flex-1 items-start gap-3">
+          {/* Drag Handle */}
+          <button
+            type="button"
+            {...attributes}
+            {...listeners}
+            className="mt-1 cursor-grab text-gray-400 transition hover:text-blue-600 active:cursor-grabbing"
+          >
+            ☰
+          </button>
 
-        <input
-          type="checkbox"
-          checked={task.completed}
-          onChange={() => onToggle(task.id)}
-        />
+          <input
+            type="checkbox"
+            checked={task.completed}
+            onChange={() => onToggle(task.id)}
+            className="mt-1 h-5 w-5 cursor-pointer accent-blue-600"
+          />
 
-        <span
-          className={
-            task.completed
-              ? "text-gray-400 line-through"
-              : "text-gray-800"
-          }
+          <p
+            className={`min-w-0 break-words text-base ${
+              task.completed
+                ? "text-gray-400 line-through"
+                : "text-gray-800"
+            }`}
+          >
+            {task.text}
+          </p>
+        </div>
+
+        {/* Delete Button */}
+        <button
+          onClick={() => onDelete(task.id)}
+          className="w-full rounded-xl bg-red-500 px-4 py-2 font-medium text-white transition-all duration-300 hover:bg-red-600 active:scale-95 sm:w-auto"
         >
-          {task.text}
-        </span>
+          🗑 Delete
+        </button>
       </div>
-
-      <button
-        onClick={() => onDelete(task.id)}
-        className="rounded bg-red-500 px-3 py-1 text-white hover:bg-red-600"
-      >
-        Delete
-      </button>
     </div>
   );
 }

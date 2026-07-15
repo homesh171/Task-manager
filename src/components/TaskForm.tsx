@@ -17,20 +17,23 @@ function TaskForm({ onAddTask }: TaskFormProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="mb-6 flex gap-3">
+    <form
+      onSubmit={handleSubmit}
+      className="mb-6 flex flex-col gap-3 sm:flex-row"
+    >
       <input
         type="text"
-        placeholder="Add a new task..."
+        placeholder="What needs to be done today?"
         value={text}
         onChange={(e) => setText(e.target.value)}
-        className="flex-1 rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-blue-500"
+        className="w-full flex-1 rounded-xl border border-gray-300 px-4 py-3 text-gray-700 outline-none transition-all duration-300 placeholder:text-gray-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
       />
 
       <button
         type="submit"
-        className="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
+        className="w-full rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white shadow-md transition-all duration-300 hover:scale-[1.02] hover:bg-blue-700 active:scale-95 sm:w-auto"
       >
-        Add
+        ➕ Add Task
       </button>
     </form>
   );

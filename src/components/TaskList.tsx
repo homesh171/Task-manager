@@ -24,15 +24,24 @@ function TaskList({
   onDelete,
   onDragEnd,
 }: Props) {
-  
-    if (tasks.length === 0) {
-  return (
-    <p className="text-center text-gray-500">
-      No tasks yet.
-    </p>
-  );
-}
+
+  if (tasks.length === 0) {
     return (
+      <div className="rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50 px-6 py-12 text-center">
+        <div className="mb-4 text-5xl">📝</div>
+
+        <h3 className="text-lg font-semibold text-gray-700">
+          No tasks found
+        </h3>
+
+        <p className="mt-2 text-sm text-gray-500">
+          Add your first task to start organizing your day.
+        </p>
+      </div>
+    );
+  }
+
+  return (
     <DndContext
       collisionDetection={closestCenter}
       onDragEnd={onDragEnd}
@@ -41,14 +50,16 @@ function TaskList({
         items={tasks}
         strategy={verticalListSortingStrategy}
       >
-        {tasks.map((task) => (
-          <TaskItem
-            key={task.id}
-            task={task}
-            onToggle={onToggle}
-            onDelete={onDelete}
-          />
-        ))}
+        <div className="space-y-4">
+          {tasks.map((task) => (
+            <TaskItem
+              key={task.id}
+              task={task}
+              onToggle={onToggle}
+              onDelete={onDelete}
+            />
+          ))}
+        </div>
       </SortableContext>
     </DndContext>
   );
